@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escala Trabalho App V2</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#edeae5;--color-border:#d4d1ca;--color-divider:#dcd9d5;--color-text:#28251d;--color-text-muted:#6f6d67;--color-text-faint:#999791;--color-text-inverse:#f9f8f4;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;--color-success:#437a22;--color-warning:#964219;--color-error:#a12c7b;--color-blue:#006494;--radius-sm:.375rem;--radius-md:.625rem;--radius-lg:.9rem;--radius-xl:1.15rem;--radius-full:9999px;--shadow-sm:0 1px 2px rgb(0 0 0 / .06);--shadow-md:0 10px 30px rgb(0 0 0 / .08);--transition:180ms cubic-bezier(.16,1,.3,1);--font-body:'Satoshi',system-ui,sans-serif}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#2a2825;--color-border:#393836;--color-divider:#262523;--color-text:#e5e3df;--color-text-muted:#b0ada8;--color-text-faint:#7c7974;--color-text-inverse:#1c1b19;--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#313b3b;--color-success:#6daa45;--color-warning:#fdab43;--color-error:#d163a7;--color-blue:#5591c7;--shadow-sm:0 1px 2px rgb(0 0 0 / .25);--shadow-md:0 10px 30px rgb(0 0 0 / .35)}
+    *,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0;min-height:100%}body{font-family:var(--font-body);font-size:var(--text-base);background:var(--color-bg);color:var(--color-text);line-height:1.55}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:none}a{text-decoration:none;color:inherit}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.5rem .75rem;border-radius:.5rem;z-index:100}
+    .app-shell{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-5);background:color-mix(in srgb,var(--color-bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-divider)}.brand{display:flex;align-items:center;gap:var(--space-3)}.logo{width:42px;height:42px;border-radius:var(--radius-md);display:grid;place-items:center;background:linear-gradient(135deg,var(--color-primary),color-mix(in srgb,var(--color-primary) 65%,white));color:var(--color-text-inverse);box-shadow:var(--shadow-sm)}.brand h1{margin:0;font-size:var(--text-lg);line-height:1.1}.brand p{margin:0;color:var(--color-text-muted);font-size:var(--text-xs)}.topbar-actions{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+    .btn,.icon-btn,.link-btn{border:1px solid var(--color-border);background:var(--color-surface);padding:.82rem 1rem;border-radius:var(--radius-md);transition:all var(--transition);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}.btn:hover,.icon-btn:hover,.link-btn:hover{border-color:var(--color-primary);transform:translateY(-1px)}.btn-primary{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}.btn-primary:hover{background:var(--color-primary-hover)}.btn-ghost{background:transparent}.icon-btn{padding:.75rem;width:44px}
+    main{padding:var(--space-5)}.view{display:none;max-width:1450px;margin:0 auto}.view.active{display:block}.hero,.section-space{margin-top:var(--space-5)}.hero:first-child{margin-top:0}.hero-card,.panel,.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}.hero-card{padding:var(--space-6)}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-5)}.eyebrow{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-primary);font-weight:700}.headline h2,.auth-intro h2,.admin-title h2{margin:.5rem 0 1rem;font-size:var(--text-xl);line-height:1.05}.headline p,.auth-intro p,.admin-title p{margin:0;color:var(--color-text-muted);max-width:68ch}
+    .kpi-row,.report-box{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3)}.report-box{grid-template-columns:repeat(4,1fr)}.kpi{padding:var(--space-4);background:var(--color-surface-2);border:1px solid var(--color-divider);border-radius:var(--radius-lg)}.kpi strong{display:block;font-size:var(--text-lg);font-variant-numeric:tabular-nums}.kpi span{font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.05em}
+    .panel{padding:var(--space-5)}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}.mural-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}.card{padding:var(--space-4)}.card h3,.panel h3{margin:0 0 var(--space-3);font-size:var(--text-lg)}.meta{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-3)}.chip,.auth-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700}.chip{background:var(--color-primary-highlight);color:var(--color-primary)}.chip.success{background:color-mix(in srgb,var(--color-success) 15%,var(--color-surface));color:var(--color-success)}.chip.warning{background:color-mix(in srgb,var(--color-warning) 15%,var(--color-surface));color:var(--color-warning)}.chip.error{background:color-mix(in srgb,var(--color-error) 15%,var(--color-surface));color:var(--color-error)}.auth-badge{background:var(--color-surface-offset)}
+    .names{display:flex;flex-direction:column;gap:var(--space-2)}.name-row{display:flex;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--color-divider);align-items:flex-start}.name-row:last-child{border-bottom:none}.name-row small{color:var(--color-text-muted)}.helper,.muted{font-size:var(--text-xs);color:var(--color-text-muted)}.toolbar,.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}.search{flex:1;min-width:240px}input,select,textarea{width:100%;padding:.85rem 1rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface-2);min-height:44px}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--color-primary) 60%,white);outline-offset:2px;border-color:var(--color-primary)}.field{display:grid;gap:var(--space-2);margin-bottom:var(--space-4)}label{font-size:var(--text-sm);font-weight:700}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)}.four-col{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:var(--space-4)}.status{font-size:var(--text-xs);font-weight:700;padding:.35rem .6rem;border-radius:var(--radius-full);display:inline-flex}.status-confirmado{background:color-mix(in srgb,var(--color-success) 18%,var(--color-surface));color:var(--color-success)}.status-pendente{background:color-mix(in srgb,var(--color-warning) 18%,var(--color-surface));color:var(--color-warning)}.status-recusado{background:color-mix(in srgb,var(--color-error) 18%,var(--color-surface));color:var(--color-error)}.status-talvez{background:color-mix(in srgb,var(--color-blue) 18%,var(--color-surface));color:var(--color-blue)}
+    table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}th,td{text-align:left;padding:.85rem .75rem;border-bottom:1px solid var(--color-divider);vertical-align:top}th{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--color-text-muted)}.tabs{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}.tab{padding:.7rem 1rem;border-radius:var(--radius-full);border:1px solid var(--color-border);background:var(--color-surface-2);font-size:var(--text-sm)}.tab.active{background:var(--color-primary);color:var(--color-text-inverse);border-color:var(--color-primary)}.route-actions{display:flex;gap:var(--space-2);flex-wrap:wrap}.notice{padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--color-surface-offset);color:var(--color-text-muted);font-size:var(--text-sm)}.hidden{display:none!important}.auth-wrap{max-width:540px;margin:4rem auto}.auth-card{padding:var(--space-6)}.employee-list{display:grid;gap:var(--space-4)}.turno-box{padding:var(--space-3);border:1px solid var(--color-divider);border-radius:var(--radius-lg);background:var(--color-surface-2)}.footer-note{font-size:var(--text-xs);color:var(--color-text-muted)}.supervisor-box{padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-primary-highlight);margin-bottom:var(--space-3)}
+    @media (max-width:1100px){.hero-grid,.grid-2,.mural-grid,.three-col,.four-col,.report-box,.two-col{grid-template-columns:1fr 1fr}.kpi-row{grid-template-columns:1fr}}@media (max-width:760px){main,.topbar{padding:var(--space-4)}.hero-grid,.grid-2,.mural-grid,.three-col,.four-col,.report-box,.two-col{grid-template-columns:1fr}.headline h2,.auth-intro h2,.admin-title h2{font-size:clamp(1.45rem,1.2rem + 1vw,2rem)}th:nth-child(6),td:nth-child(6),th:nth-child(7),td:nth-child(7),th:nth-child(8),td:nth-child(8){display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10l6 6-6 6H4z"></path><path d="M8 9h6M8 12h8M8 15h5"></path></svg></div>
+        <div><h1>Escala Trabalho</h1><p>Mural público com confirmações por funcionário</p></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Alternar tema"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+        <button class="btn" id="goFuncionarioLogin">Login funcionário</button>
+        <button class="btn btn-primary" id="goAdminLogin">Login gestão ADM</button>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <article class="hero-card">
+            <div class="hero-grid">
+              <div class="headline">
+                <span class="eyebrow">Mural de escalas</span>
+                <h2>Os locais de trabalho aparecem como destaque inicial, com supervisor responsável, suporte responsável, turnos e equipe escalada.</h2>
+                <p>Cada funcionário escalado deve acessar o sistema e responder a sua escala com confirmar, recusar ou talvez.</p>
+                <div class="kpi-row" id="headlineKpis"></div>
+              </div>
+              <div class="panel">
+                <h3>Fluxo principal</h3>
+                <div class="names" style="margin-top:1rem">
+                  <div class="name-row"><div><strong>Funcionário</strong><br><small>Cada funcionário deve acessar com o CPF e a senha padrão 1234 para responder sua escala.</small></div><span class="auth-badge">CPF + senha 1234</span></div>
+                </div>
+                <p class="footer-note" style="margin-top:1rem">Administrador de demonstração: gestaoadm / admin123.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <section class="panel">
+          <div class="toolbar">
+            <div><h3>Mural dos locais de trabalho</h3><div class="helper">Filtre por local, data, supervisor, suporte, turno ou nome.</div></div>
+            <input class="search" id="muralFiltro" type="search" placeholder="Filtrar por local, data, supervisor, suporte ou nome" aria-label="Filtrar mural" />
+          </div>
+          <div class="mural-grid" id="muralGrid"></div>
+        </section>
+      </section>
+
+      <section id="view-login-funcionario" class="view">
+        <div class="auth-wrap"><article class="hero-card auth-card"><div class="auth-intro"><span class="eyebrow">Acesso do funcionário</span><h2>Entre para ver somente as escalas em que seu nome aparece.</h2><p>Depois do login, o funcionário vê apenas suas escalas e pode responder confirmar, recusar ou talvez. Ao sair, o sistema volta automaticamente para o mural inicial.</p></div><form id="loginFuncionarioForm" class="section-space"><div class="field"><label for="funcLoginCpf">CPF</label><input id="funcLoginCpf" type="text" inputmode="numeric" placeholder="00000000000" required /></div><div class="field"><label for="funcLoginSenha">Senha</label><input id="funcLoginSenha" type="password" required /></div><div class="helper">Senha padrão inicial: 1234.</div><div id="funcLoginErro" class="helper" style="color:var(--color-error);margin:1rem 0"></div><div class="route-actions" style="margin-top:1rem"><button class="btn btn-primary" type="submit">Entrar</button><button class="btn" type="button" data-route="home">Voltar ao mural</button></div></form></article></div>
+      </section>
+
+      <section id="view-funcionario" class="view">
+        <div class="page-head"><div><span class="eyebrow">Área do funcionário</span><h2 style="margin:.4rem 0 0">Minhas escalas</h2><p class="muted" id="funcionarioResumo">Somente suas escalas aparecem aqui.</p></div><div class="route-actions"><button class="btn" id="logoutFuncionario">Sair</button></div></div>
+        <section class="panel"><div class="employee-list" id="funcionarioEscalas"></div></section>
+      </section>
+
+      <section id="view-login-admin" class="view">
+        <div class="auth-wrap"><article class="hero-card auth-card"><div class="auth-intro"><span class="eyebrow">Acesso da gestão ADM</span><h2>Entre em uma página separada para administrar escalas, locais, supervisores, suporte e relatórios.</h2><p>Ao sair do painel de gestão, o sistema retorna automaticamente ao mural inicial.</p></div><form id="loginAdminForm" class="section-space"><div class="field"><label for="adminUsuario">Usuário</label><input id="adminUsuario" type="text" value="gestaoadm" required /></div><div class="field"><label for="adminSenha">Senha</label><input id="adminSenha" type="password" required /></div><div class="helper">Demonstração: usuário gestaoadm e senha admin123.</div><div id="adminLoginErro" class="helper" style="color:var(--color-error);margin:1rem 0"></div><div class="route-actions" style="margin-top:1rem"><button class="btn btn-primary" type="submit">Entrar</button><button class="btn" type="button" data-route="home">Voltar ao mural</button></div></form></article></div>
+      </section>
+
+      <section id="view-admin" class="view">
+        <div class="page-head admin-title"><div><span class="eyebrow">Gestão ADM</span><h2>Painel administrativo separado</h2><p>Cadastre locais, funcionários, suporte, supervisor que irá para loja, supervisor responsável, importe planilhas, edite escalas já criadas e acompanhe os status de resposta.</p></div><div class="route-actions"><button class="btn" id="logoutAdmin">Sair da gestão</button></div></div>
+        <div class="report-box" id="reportKpis"></div>
+        <section class="panel section-space">
+          <div class="tabs" id="adminTabs">
+            <button class="tab active" data-tab="relatorios">Relatórios</button>
+            <button class="tab" data-tab="escalas">Escalas</button>
+            <button class="tab" data-tab="funcionarios">Funcionários</button>
+            <button class="tab" data-tab="locais">Locais</button>
+          </div>
+
+          <section data-panel="relatorios">
+            <div class="toolbar"><input class="search" id="adminFiltro" type="search" placeholder="Filtrar por status, local, supervisor, suporte, data ou nome" /><button class="btn" id="exportCsv">Exportar CSV</button></div>
+            <div style="overflow:auto"><table><thead><tr><th>Funcionário</th><th>CPF</th><th>Data</th><th>Local</th><th>Turno</th><th>Supervisor loja</th><th>Supervisor responsável</th><th>Status</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
+          </section>
+
+          <section data-panel="escalas" class="hidden">
+            <div class="two-col">
+              <form class="card" id="escalaForm">
+                <h3 id="escalaFormTitulo">Nova escala</h3>
+                <div class="field"><label for="escalaData">Data</label><input id="escalaData" type="date" required /></div>
+                <div class="four-col">
+                  <div class="field"><label for="escalaLocal">Local</label><select id="escalaLocal" required></select></div>
+                  <div class="field"><label for="escalaSupervisorLoja">Supervisor que irá para loja</label><select id="escalaSupervisorLoja" required></select></div>
+                  
+                  <div class="field"><label for="escalaSuporteResponsavel">Suporte responsável</label><select id="escalaSuporteResponsavel" required></select><small>Lista com todos os supervisores e suportes cadastrados</small></div>
+                </div>
+                <div class="three-col">
+                  <div class="field"><label for="turno1Label">Turno 1</label><input id="turno1Label" type="text" placeholder="Ex.: Manhã" required /></div>
+                  <div class="field"><label for="turno1Inicio">Hora início 1</label><input id="turno1Inicio" type="time" required /></div>
+                  <div class="field"><label for="turno1Funcionarios">Funcionários turno 1</label><select id="turno1Funcionarios" multiple size="6"></select></div>
+                </div>
+                <div class="three-col">
+                  <div class="field"><label for="turno2Label">Turno 2</label><input id="turno2Label" type="text" placeholder="Opcional - Ex.: Noite" /></div>
+                  <div class="field"><label for="turno2Inicio">Hora início 2</label><input id="turno2Inicio" type="time" /></div>
+                  <div class="field"><label for="turno2Funcionarios">Funcionários turno 2</label><select id="turno2Funcionarios" multiple size="6"></select></div>
+                </div>
+                <div class="route-actions"><button class="btn btn-primary" type="submit">Salvar escala</button><button class="btn" type="button" id="cancelEditEscala">Cancelar edição</button></div>
+              </form>
+              <div class="card"><h3>Escalas cadastradas</h3><div id="adminEscalasLista"></div></div>
+            </div>
+          </section>
+
+          <section data-panel="funcionarios" class="hidden">
+            <div class="two-col">
+              <div class="card"><h3>Novo funcionário</h3><form id="funcionarioForm"><div class="field"><label for="funcNome">Nome completo</label><input id="funcNome" type="text" required /></div><div class="field"><label for="funcCpf">CPF</label><input id="funcCpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required /></div><input type="hidden" id="funcId" />
+              <div class="field"><label for="funcCargo">Cargo</label><select id="funcCargo" required><option value="">Selecione</option><option>Funcionário</option><option>Supervisor</option><option>Suporte</option><option>Conferente</option><option>Líder</option></select></div><div class="route-actions"><button class="btn btn-primary" type="submit" id="funcSubmitBtn">Salvar funcionário</button><button class="btn" type="button" id="cancelEditFuncionario">Cancelar edição</button></div></form></div>
+              <div class="card"><h3>Importação por planilha</h3><div class="names"><div class="name-row"><div><strong>Baixar modelo padrão</strong><br><small>Use o arquivo Excel no formato exato esperado pelo aplicativo.</small></div><a class="link-btn" href="./modelo-importacao-funcionarios.xlsx" download>Baixar modelo</a></div></div><form id="importForm" class="section-space"><div class="field"><label for="importFile">Importar planilha CSV</label><input id="importFile" type="file" accept=".csv" /></div><div class="helper">Preencha o modelo Excel, salve como CSV e importe aqui. Campos esperados: nome_completo, cpf, cargo.</div><button class="btn" type="submit">Importar arquivo</button><div id="importResultado" class="helper" style="margin-top:1rem"></div></form></div>
+            </div>
+            <div class="card section-space"><h3>Equipe cadastrada</h3><div id="funcionariosLista"></div></div>
+          </section>
+
+          <section data-panel="locais" class="hidden">
+            <div class="two-col"><form class="card" id="localForm"><h3>Novo local</h3><div class="field"><label for="localNome">Nome do local</label><input id="localNome" type="text" required /></div><div class="field"><label for="localEndereco">Endereço</label><input id="localEndereco" type="text" required /></div><button class="btn btn-primary" type="submit">Cadastrar local</button></form><div class="card"><h3>Locais cadastrados</h3><div id="locaisLista"></div></div></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const state = {
+      route:'home', currentEmployeeId:null, adminLogged:false, theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light', editingScheduleId:null,
+      employees:[
+        {id:1,nome:'Ana Paula Ribeiro',cpf:'11111111111',cargo:'Funcionário',senha:'1234'},
+        {id:2,nome:'Bruno Lima Santos',cpf:'22222222222',cargo:'Funcionário',senha:'1234'},
+        {id:3,nome:'Carlos Henrique Melo',cpf:'33333333333',cargo:'Suporte',senha:'1234'},
+        {id:4,nome:'Daniela Souza Costa',cpf:'44444444444',cargo:'Supervisor',senha:'1234'},
+        {id:5,nome:'Eduardo Nunes Prado',cpf:'55555555555',cargo:'Supervisor',senha:'1234'},
+        {id:6,nome:'Fernanda Alves Rocha',cpf:'66666666666',cargo:'Suporte',senha:'1234'}
+      ],
+      locations:[
+        {id:1,nome:'Loja Centro',endereco:'Av. Central, 100'},
+        {id:2,nome:'Loja Norte',endereco:'Rua das Torres, 45'},
+        {id:3,nome:'Loja Industrial',endereco:'Distrito Industrial, bloco B'}
+      ],
+      schedules:[
+        {id:1,data:'2026-04-03',localId:1,supervisorLojaId:4,supervisorResponsavelId:5,suporteResponsavelId:3,shifts:[{id:'1-1',label:'Manhã',inicio:'07:00',employees:[1,2],statuses:{1:'Confirmado',2:'Pendente'}},{id:'1-2',label:'Noite',inicio:'19:00',employees:[4],statuses:{4:'Talvez'}}]},
+        {id:2,data:'2026-04-04',localId:2,supervisorLojaId:5,supervisorResponsavelId:4,suporteResponsavelId:6,shifts:[{id:'2-1',label:'Comercial',inicio:'08:00',employees:[2],statuses:{2:'Confirmado'}},{id:'2-2',label:'Extra',inicio:'14:00',employees:[1,3],statuses:{1:'Pendente',3:'Talvez'}}]},
+        {id:3,data:'2026-04-05',localId:3,supervisorLojaId:4,supervisorResponsavelId:5,suporteResponsavelId:6,shifts:[{id:'3-1',label:'Turno A',inicio:'06:30',employees:[1],statuses:{1:'Recusado'}},{id:'3-2',label:'Turno B',inicio:'18:30',employees:[2,3],statuses:{2:'Confirmado',3:'Pendente'}}]}
+      ],
+      admin:{usuario:'gestaoadm',senha:'admin123'}
+    };
+    const el=s=>document.querySelector(s), els=s=>Array.from(document.querySelectorAll(s));
+    const normalizeCpf=cpf=>cpf.replace(/\D/g,'');
+    const getLocation=id=>state.locations.find(l=>l.id===id);
+    const getEmployee=id=>state.employees.find(e=>e.id===id);
+    const supervisors=()=>state.employees.filter(e=>e.cargo==='Supervisor');
+    const supports=()=>state.employees.filter(e=>e.cargo==='Suporte');
+    const maskCpf=cpf=>normalizeCpf(cpf).padStart(11,'0').slice(-11).replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');
+    const formatDate=d=>new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(d+'T12:00:00'));
+    const statusClass=s=>{const k=(s||'').toLowerCase(); if(k.includes('confirm')) return 'status-confirmado'; if(k.includes('recus')) return 'status-recusado'; if(k.includes('talvez')) return 'status-talvez'; return 'status-pendente';};
+
+    function init(){document.documentElement.setAttribute('data-theme',state.theme);bind();navigate('home');renderAll();}
+    function bind(){
+      el('#themeToggle').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',state.theme)});
+      el('#goFuncionarioLogin').addEventListener('click',()=>navigate('login-funcionario'));
+      el('#goAdminLogin').addEventListener('click',()=>navigate('login-admin'));
+      els('[data-route]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.route)));
+      el('#muralFiltro').addEventListener('input',renderMural);
+      el('#adminFiltro').addEventListener('input',renderReports);
+      el('#loginFuncionarioForm').addEventListener('submit',handleEmployeeLogin);
+      el('#loginAdminForm').addEventListener('submit',handleAdminLogin);
+      el('#logoutFuncionario').addEventListener('click',()=>{state.currentEmployeeId=null;navigate('home');renderAll()});
+      el('#logoutAdmin').addEventListener('click',()=>{state.adminLogged=false;resetEscalaForm();navigate('home');renderAll()});
+      el('#funcionarioForm').addEventListener('submit',saveEmployee);
+      el('#cancelEditFuncionario').addEventListener('click',resetEmployeeForm);
+      el('#localForm').addEventListener('submit',createLocation);
+      el('#escalaForm').addEventListener('submit',saveSchedule);
+      el('#cancelEditEscala').addEventListener('click',resetEscalaForm);
+      el('#exportCsv').addEventListener('click',exportCsv);
+      el('#importForm').addEventListener('submit',importCsv);
+      els('#adminTabs .tab').forEach(tab=>tab.addEventListener('click',()=>switchAdminTab(tab.dataset.tab)));
+      document.addEventListener('click',delegatedClick);
+    }
+    function navigate(route){state.route=route;els('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${route}`));window.scrollTo({top:0,behavior:'smooth'});}
+    function getFlatRows(){return state.schedules.flatMap(s=>s.shifts.flatMap(shift=>shift.employees.map(empId=>({scheduleId:s.id,shiftId:shift.id,employee:getEmployee(empId),location:getLocation(s.localId),data:s.data,turno:shift.label,inicio:shift.inicio,status:shift.statuses[empId]||'Pendente',supervisorLoja:getEmployee(s.supervisorLojaId),supervisorResponsavel:getEmployee(s.supervisorResponsavelId),suporteResponsavel:getEmployee(s.suporteResponsavelId)}))))}
+
+    function handleEmployeeLogin(e){e.preventDefault();const cpf=normalizeCpf(el('#funcLoginCpf').value),senha=el('#funcLoginSenha').value.trim();const emp=state.employees.find(x=>x.cpf===cpf&&x.senha===senha);if(!emp){el('#funcLoginErro').textContent='CPF ou senha inválidos.';return;}el('#funcLoginErro').textContent='';state.currentEmployeeId=emp.id;navigate('funcionario');renderAll();}
+    function handleAdminLogin(e){e.preventDefault();if(el('#adminUsuario').value.trim()!==state.admin.usuario||el('#adminSenha').value.trim()!==state.admin.senha){el('#adminLoginErro').textContent='Usuário ou senha inválidos.';return;}el('#adminLoginErro').textContent='';state.adminLogged=true;navigate('admin');renderAll();switchAdminTab('relatorios');}
+
+    function renderHeadlineKpis(){const rows=getFlatRows();el('#headlineKpis').innerHTML=[['Escalas publicadas',state.schedules.length],['Locais ativos',state.locations.length],['Respostas registradas',rows.filter(r=>r.status!=='Pendente').length]].map(([l,v])=>`<div class="kpi"><span>${l}</span><strong>${v}</strong></div>`).join('');}
+
+    function renderMural(){
+      const f=el('#muralFiltro').value.trim().toLowerCase();
+      const cards=state.schedules.filter(s=>{const loc=getLocation(s.localId),sl=getEmployee(s.supervisorLojaId),sr=getEmployee(s.supervisorResponsavelId),sup=getEmployee(s.suporteResponsavelId);const txt=[s.data,loc?.nome,loc?.endereco,sl?.nome,sr?.nome,sup?.nome,...s.shifts.flatMap(sh=>[sh.label,sh.inicio,...sh.employees.map(id=>getEmployee(id)?.nome||'')])].join(' ').toLowerCase();return txt.includes(f)}).sort((a,b)=>a.data.localeCompare(b.data));
+      el('#muralGrid').innerHTML=cards.map(s=>{const loc=getLocation(s.localId),sl=getEmployee(s.supervisorLojaId),sr=getEmployee(s.supervisorResponsavelId),sup=getEmployee(s.suporteResponsavelId);return `<article class="card"><div class="meta"><span class="chip">${formatDate(s.data)}</span><span class="chip success">${loc?.nome||''}</span></div><h3>${loc?.nome||'Local não encontrado'}</h3><p class="helper" style="margin:0 0 1rem">${loc?.endereco||''}</p><div class="supervisor-box"><strong>Supervisor que irá para loja:</strong> ${sl?.nome||'-'}<br><strong>Supervisor responsável:</strong> ${sr?.nome||'-'}<br><strong>Suporte responsável:</strong> ${sup?.nome||'-'}</div><div class="names">${s.shifts.map(sh=>`<div class="turno-box"><div class="name-row" style="padding-top:0"><div><strong>${sh.label}</strong><br><small>Início ${sh.inicio}</small></div><span class="chip">${sh.employees.length} pessoa(s)</span></div>${sh.employees.map(empId=>{const emp=getEmployee(empId),st=sh.statuses[empId]||'Pendente';return `<div class="name-row"><div><strong>${emp?.nome||''}</strong><br><small>${emp?.cargo||''}</small></div><span class="status ${statusClass(st)}">${st}</span></div>`;}).join('')}</div>`).join('')}</div></article>`}).join('')||'<div class="notice">Nenhuma escala encontrada com esse filtro.</div>';
+    }
+
+    function renderEmployeeView(){if(!state.currentEmployeeId)return;const emp=getEmployee(state.currentEmployeeId);const rows=getFlatRows().filter(r=>r.employee.id===emp.id).sort((a,b)=>a.data.localeCompare(b.data));el('#funcionarioResumo').textContent=`${emp.nome} · ${emp.cargo} · CPF ${maskCpf(emp.cpf)}`;el('#funcionarioEscalas').innerHTML=rows.map(r=>`<article class="card"><div class="toolbar"><div><h3>${r.location.nome}</h3><div class="helper">${formatDate(r.data)} · ${r.turno} · início ${r.inicio}</div><div class="helper">Supervisor loja: ${r.supervisorLoja?.nome||'-'} · Supervisor responsável: ${r.supervisorResponsavel?.nome||'-'} · Suporte: ${r.suporteResponsavel?.nome||'-'}</div></div><span class="status ${statusClass(r.status)}">${r.status}</span></div><div class="route-actions"><button class="btn btn-primary" data-employee-action="Confirmado" data-schedule-id="${r.scheduleId}" data-shift-id="${r.shiftId}">Confirmar</button><button class="btn" data-employee-action="Talvez" data-schedule-id="${r.scheduleId}" data-shift-id="${r.shiftId}">Talvez</button><button class="btn" data-employee-action="Recusado" data-schedule-id="${r.scheduleId}" data-shift-id="${r.shiftId}">Recusar</button></div></article>`).join('')||'<div class="notice">Você não possui escalas atribuídas.</div>';}
+
+    function renderReportKpis(){if(!state.adminLogged)return;const rows=getFlatRows();el('#reportKpis').innerHTML=[['Confirmados',rows.filter(r=>r.status==='Confirmado').length],['Pendentes',rows.filter(r=>r.status==='Pendente').length],['Talvez',rows.filter(r=>r.status==='Talvez').length],['Recusados',rows.filter(r=>r.status==='Recusado').length]].map(([l,v])=>`<div class="kpi"><span>${l}</span><strong>${v}</strong></div>`).join('');}
+    function renderReports(){if(!state.adminLogged)return;const f=el('#adminFiltro').value.trim().toLowerCase();const rows=getFlatRows().filter(r=>`${r.employee.nome} ${r.employee.cpf} ${r.data} ${r.location.nome} ${r.turno} ${r.status} ${r.supervisorLoja?.nome||''} ${r.supervisorResponsavel?.nome||''} ${r.suporteResponsavel?.nome||''}`.toLowerCase().includes(f));el('#reportTableBody').innerHTML=rows.map(r=>`<tr><td>${r.employee.nome}<br><span class="helper">${r.employee.cargo}</span></td><td>${maskCpf(r.employee.cpf)}</td><td>${formatDate(r.data)}</td><td>${r.location.nome}<br><span class="helper">Suporte: ${r.suporteResponsavel?.nome||'-'}</span></td><td>${r.turno}<br><span class="helper">${r.inicio}</span></td><td>${r.supervisorLoja?.nome||'-'}</td><td>${r.supervisorResponsavel?.nome||'-'}</td><td><span class="status ${statusClass(r.status)}">${r.status}</span></td></tr>`).join('')||'<tr><td colspan="8">Nenhum resultado.</td></tr>';}
+    function renderEmployeeAdminLists(){if(!state.adminLogged)return;el('#funcionariosLista').innerHTML=state.employees.map(emp=>`<div class="name-row"><div><strong>${emp.nome}</strong><br><small>${emp.cargo} · ${maskCpf(emp.cpf)}</small></div><div class="route-actions"><button class="btn" data-edit-employee="${emp.id}">Editar</button><button class="btn" data-delete-employee="${emp.id}">Excluir</button></div></div>`).join('');['#turno1Funcionarios','#turno2Funcionarios'].forEach(sel=>{el(sel).innerHTML=state.employees.map(emp=>`<option value="${emp.id}">${emp.nome} · ${emp.cargo}</option>`).join('')});el('#escalaSupervisorLoja').innerHTML=supervisors().map(emp=>`<option value="${emp.id}">${emp.nome}</option>`).join('');el('#escalaSupervisorResponsavel').innerHTML=supervisors().map(emp=>`<option value="${emp.id}">${emp.nome}</option>`).join('');el('#escalaSuporteResponsavel').innerHTML=supports().map(emp=>`<option value="${emp.id}">${emp.nome}</option>`).join('');}
+    function renderLocationLists(){if(!state.adminLogged)return;el('#locaisLista').innerHTML=state.locations.map(loc=>`<div class="name-row"><div><strong>${loc.nome}</strong><br><small>${loc.endereco}</small></div><button class="btn" data-delete-location="${loc.id}">Excluir</button></div>`).join('');el('#escalaLocal').innerHTML=state.locations.map(loc=>`<option value="${loc.id}">${loc.nome}</option>`).join('');}
+    function renderScheduleAdminList(){if(!state.adminLogged)return;el('#adminEscalasLista').innerHTML=state.schedules.sort((a,b)=>a.data.localeCompare(b.data)).map(s=>{const loc=getLocation(s.localId),sl=getEmployee(s.supervisorLojaId),sr=getEmployee(s.supervisorResponsavelId),sup=getEmployee(s.suporteResponsavelId);return `<div class="name-row"><div><strong>${formatDate(s.data)} · ${loc?.nome||''}</strong><br><small>Supervisor loja: ${sl?.nome||'-'} · Supervisor responsável: ${sr?.nome||'-'} · Suporte: ${sup?.nome||'-'}</small><br><small>${s.shifts.map(sh=>`${sh.label} ${sh.inicio} (${sh.employees.map(id=>getEmployee(id)?.nome).join(', ')||'sem nomes'})`).join(' · ')}</small></div><div class="route-actions"><button class="btn" data-edit-schedule="${s.id}">Editar</button><button class="btn" data-delete-schedule="${s.id}">Excluir</button></div></div>`}).join('')||'<div class="notice">Nenhuma escala cadastrada.</div>';}
+    function switchAdminTab(name){els('#adminTabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));els('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==name));}
+
+    function saveEmployee(e){e.preventDefault();const id=el('#funcId').value?Number(el('#funcId').value):null;const nome=el('#funcNome').value.trim(),cpf=normalizeCpf(el('#funcCpf').value),cargo=el('#funcCargo').value.trim();if(!nome||cpf.length!==11||!cargo)return alert('Preencha nome, CPF válido e cargo.');if(state.employees.some(emp=>emp.cpf===cpf&&emp.id!==id))return alert('Já existe funcionário com este CPF.');if(id){const emp=state.employees.find(x=>x.id===id);emp.nome=nome;emp.cpf=cpf;emp.cargo=cargo;}else{state.employees.push({id:Date.now(),nome,cpf,cargo,senha:'1234'});}resetEmployeeForm();renderAll();}
+function editEmployee(id){const emp=state.employees.find(x=>x.id===id);if(!emp)return;el('#funcId').value=emp.id;el('#funcNome').value=emp.nome;el('#funcCpf').value=maskCpf(emp.cpf);el('#funcCargo').value=emp.cargo;el('#funcSubmitBtn').textContent='Atualizar funcionário';switchAdminTab('funcionarios');window.scrollTo({top:0,behavior:'smooth'});}
+function resetEmployeeForm(){el('#funcionarioForm').reset();el('#funcId').value='';el('#funcSubmitBtn').textContent='Salvar funcionário';}
+    function createLocation(e){e.preventDefault();const nome=el('#localNome').value.trim(),endereco=el('#localEndereco').value.trim();if(!nome||!endereco)return alert('Preencha nome e endereço.');state.locations.push({id:Date.now(),nome,endereco});e.target.reset();renderAll();}
+    function saveSchedule(e){e.preventDefault();const shift1=Array.from(el('#turno1Funcionarios').selectedOptions).map(o=>Number(o.value)),shift2=Array.from(el('#turno2Funcionarios').selectedOptions).map(o=>Number(o.value));const turno2Label=el('#turno2Label').value.trim();const turno2Inicio=el('#turno2Inicio').value;const shifts=[{id:'a',label:el('#turno1Label').value.trim(),inicio:el('#turno1Inicio').value,employees:shift1,statuses:Object.fromEntries(shift1.map(id=>[id,'Pendente']))}];if(turno2Label||turno2Inicio||shift2.length){if(!turno2Label||!turno2Inicio)return alert('Se usar o turno 2, preencha nome e hora de início dele.');shifts.push({id:'b',label:turno2Label,inicio:turno2Inicio,employees:shift2,statuses:Object.fromEntries(shift2.map(id=>[id,'Pendente']))});}const payload={data:el('#escalaData').value,localId:Number(el('#escalaLocal').value),supervisorLojaId:Number(el('#escalaSupervisorLoja').value),suporteResponsavelId:Number(el('#escalaSuporteResponsavel').value),shifts};if(!payload.data||!payload.localId||!payload.supervisorLojaId||!payload.suporteResponsavelId||!payload.shifts[0].label||!payload.shifts[0].inicio)return alert('Preencha data, local, supervisor de loja, suporte responsável e o turno 1.');if(!payload.shifts.some(s=>s.employees.length))return alert('Selecione pelo menos um funcionário em algum turno.');if(state.editingScheduleId){const old=state.schedules.find(s=>s.id===state.editingScheduleId);payload.shifts.forEach((shift,idx)=>{const oldShift=old?.shifts[idx];shift.id=oldShift?.id||`${Date.now()}-${idx}`;shift.statuses=Object.fromEntries(shift.employees.map(id=>[id,oldShift?.statuses?.[id]||'Pendente']))});const i=state.schedules.findIndex(s=>s.id===state.editingScheduleId);state.schedules[i]={id:state.editingScheduleId,...payload};}else{const newId=Date.now();payload.shifts.forEach((shift,idx)=>shift.id=`${newId}-${idx+1}`);state.schedules.push({id:newId,...payload});}resetEscalaForm();renderAll();switchAdminTab('escalas');}
+    function setMultiSelect(sel,values){Array.from(el(sel).options).forEach(op=>op.selected=values.includes(Number(op.value)));}
+    function editSchedule(id){const s=state.schedules.find(x=>x.id===id);if(!s)return;state.editingScheduleId=id;el('#escalaFormTitulo').textContent='Editar escala';el('#escalaData').value=s.data;el('#escalaLocal').value=s.localId;el('#escalaSupervisorLoja').value=s.supervisorLojaId;el('#escalaSuporteResponsavel').value=s.suporteResponsavelId;el('#turno1Label').value=s.shifts[0]?.label||'';el('#turno1Inicio').value=s.shifts[0]?.inicio||'';el('#turno2Label').value=s.shifts[1]?.label||'';el('#turno2Inicio').value=s.shifts[1]?.inicio||'';setMultiSelect('#turno1Funcionarios',s.shifts[0]?.employees||[]);setMultiSelect('#turno2Funcionarios',s.shifts[1]?.employees||[]);switchAdminTab('escalas');window.scrollTo({top:0,behavior:'smooth'});}
+    function resetEscalaForm(){state.editingScheduleId=null;el('#escalaForm').reset();el('#escalaFormTitulo').textContent='Nova escala';['#turno1Funcionarios','#turno2Funcionarios'].forEach(sel=>Array.from(el(sel).options||[]).forEach(op=>op.selected=false));}
+    function updateEmployeeStatus(scheduleId,shiftId,employeeId,status){const s=state.schedules.find(x=>x.id===Number(scheduleId));const sh=s?.shifts.find(x=>x.id===shiftId);if(!sh)return;sh.statuses[employeeId]=status;renderAll();}
+    function delegatedClick(e){const act=e.target.closest('[data-employee-action]');if(act&&state.currentEmployeeId){updateEmployeeStatus(act.dataset.scheduleId,act.dataset.shiftId,state.currentEmployeeId,act.dataset.employeeAction);return;}const delSchedule=e.target.closest('[data-delete-schedule]');if(delSchedule){state.schedules=state.schedules.filter(s=>s.id!==Number(delSchedule.dataset.deleteSchedule));renderAll();return;}const edit=e.target.closest('[data-edit-schedule]');if(edit){editSchedule(Number(edit.dataset.editSchedule));return;}const editEmp=e.target.closest('[data-edit-employee]');if(editEmp){editEmployee(Number(editEmp.dataset.editEmployee));return;}const delEmployee=e.target.closest('[data-delete-employee]');if(delEmployee){const id=Number(delEmployee.dataset.deleteEmployee);state.employees=state.employees.filter(emp=>emp.id!==id);state.schedules=state.schedules.map(s=>({...s,shifts:s.shifts.map(sh=>({...sh,employees:sh.employees.filter(empId=>empId!==id),statuses:Object.fromEntries(Object.entries(sh.statuses).filter(([k])=>Number(k)!==id))})),supervisorLojaId:s.supervisorLojaId===id?null:s.supervisorLojaId,supervisorResponsavelId:s.supervisorResponsavelId===id?null:s.supervisorResponsavelId,suporteResponsavelId:s.suporteResponsavelId===id?null:s.suporteResponsavelId}));if(state.currentEmployeeId===id){state.currentEmployeeId=null;navigate('home')}renderAll();return;}const delLocation=e.target.closest('[data-delete-location]');if(delLocation){const id=Number(delLocation.dataset.deleteLocation);if(state.schedules.some(s=>s.localId===id))return alert('Este local está vinculado a uma escala.');state.locations=state.locations.filter(l=>l.id!==id);renderAll();}}
+    function exportCsv(){const rows=getFlatRows();const header=['Funcionario','CPF','Cargo','Data','Local','Turno','HoraInicio','SupervisorLoja','SupervisorResponsavel','SuporteResponsavel','Status'];const csv=[header.join(';')].concat(rows.map(r=>[r.employee.nome,maskCpf(r.employee.cpf),r.employee.cargo,formatDate(r.data),r.location.nome,r.turno,r.inicio,r.supervisorLoja?.nome||'',r.supervisorResponsavel?.nome||'',r.suporteResponsavel?.nome||'',r.status].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';'))).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='relatorio-escalas.csv';a.click();URL.revokeObjectURL(a.href);}
+    async function importCsv(e){e.preventDefault();const file=el('#importFile').files[0];if(!file)return;const text=await file.text();const lines=text.trim().split(/\r?\n/).filter(Boolean);const parseLine=line=>line.split(',').map(v=>v.trim().replace(/^"|"$/g,''));const headers=parseLine(lines[0]||'').map(h=>h.toLowerCase());if(['nome_completo','cpf','cargo'].some((h,i)=>headers[i]!==h)){el('#importResultado').textContent='Cabeçalho inválido. Use nome_completo, cpf, cargo.';return;}let added=0;lines.slice(1).forEach(line=>{const [nome,cpfRaw,cargo]=parseLine(line);const cpf=normalizeCpf(cpfRaw||'');if(nome&&cpf.length===11&&cargo&&!state.employees.some(emp=>emp.cpf===cpf)){state.employees.push({id:Date.now()+Math.random(),nome,cpf,cargo,senha:'1234'});added++;}});el('#importResultado').textContent=`${added} funcionário(s) importado(s) com sucesso.`;el('#importForm').reset();renderAll();}
+    function renderAll(){renderHeadlineKpis();renderMural();renderEmployeeView();if(state.adminLogged){renderReportKpis();renderReports();renderEmployeeAdminLists();renderLocationLists();renderScheduleAdminList();}}
+    init();
+  </script>
+</body>
+</html>

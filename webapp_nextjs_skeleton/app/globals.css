@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.btn { @apply px-4 py-2 rounded-lg font-medium transition-colors; }
+.btn-primary { @apply bg-blue-600 hover:bg-blue-700 text-white; }
+.btn-secondary { @apply bg-slate-200 hover:bg-slate-300 text-slate-900; }
